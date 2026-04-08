@@ -1,0 +1,23 @@
+spec_version: 1
+name: dynamic_pricing_env
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+
+name: dynamic-pricing-env
+version: "1.0.0"
+description: Multi-step dynamic pricing RL environment
+
+entrypoint: server.environment:DynamicPricingEnvironment
+
+tasks:
+  - name: easy
+    grader: graders.pricing_grader:grade
+
+  - name: medium
+    grader: graders.pricing_grader:grade
+
+  - name: hard
+    grader: graders.pricing_grader:grade
+
